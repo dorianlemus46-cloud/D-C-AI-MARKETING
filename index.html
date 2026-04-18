@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="D&amp;C AI Marketing — Sistema de crecimiento con inteligencia artificial para pymes mexicanas." />
+  <title>D&amp;C AI Marketing — Crecimiento exponencial para pymes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <style>
+/* D&C AI Marketing — Dark Tech */
+:root {
+  --bg: #050505;
+  --bg-2: #0a0a0a;
+  --bg-3: #111111;
+  --line: rgba(255,255,255,0.08);
+  --line-2: rgba(255,255,255,0.14);
+  --fg: #f5f5f5;
+  --fg-dim: #a3a3a3;
+  --fg-mute: #6b6b6b;
+  --neon: oklch(0.87 0.19 150);
+  --neon-dim: oklch(0.87 0.19 150 / 0.35);
+  --neon-glow: oklch(0.87 0.19 150 / 0.15);
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--fg); font-family: var(--display); -webkit-font-smoothing: antialiased; }
+body {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+img, svg, video { display: block; max-width: 100%; }
+
+.mono { font-family: var(--mono); font-feature-settings: 'ss01'; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow::before {
+  content: '';
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 10px var(--neon);
+}
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(14px);
+  background: rgba(5,5,5,0.72);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.logo-mark {
+  width: 28px; height: 28px;
+  border: 1px solid var(--neon);
+  display: grid; place-items: center;
+  font-weight: 700; color: var(--neon);
+  font-size: 11px;
+  box-shadow: inset 0 0 14px var(--neon-glow), 0 0 14px var(--neon-glow);
+  position: relative;
+}
+.logo-mark::before {
+  content: ''; position: absolute; inset: 3px;
+  border: 1px solid var(--neon-dim);
+}
+.nav-links { display: flex; gap: 28px; font-family: var(--mono); font-size: 13px; color: var(--fg-dim); }
+.nav-links a:hover { color: var(--fg); }
+.nav-cta {
+  font-family: var(--mono); font-size: 12px;
+  padding: 10px 16px; border: 1px solid var(--neon);
+  color: var(--neon);
+  transition: all .15s;
+  letter-spacing: 0.04em;
+}
+.nav-cta:hover { background: var(--neon); color: #000; box-shadow: 0 0 22px var(--neon-glow); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 24px;
+  font-family: var(--mono); font-size: 13px;
+  letter-spacing: 0.04em;
+  transition: all .18s ease;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--neon); color: #000;
+  border: 1px solid var(--neon);
+  box-shadow: 0 0 32px var(--neon-glow);
+}
+.btn-primary:hover { box-shadow: 0 0 48px oklch(0.87 0.19 150 / 0.45); transform: translateY(-1px); }
+.btn-ghost { border: 1px solid var(--line-2); color: var(--fg); }
+.btn-ghost:hover { border-color: var(--fg); }
+.btn .arrow { transition: transform .2s; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* ---------- Section ---------- */
+section { position: relative; }
+.section-pad { padding: 120px 0; }
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 64px; }
+.section-head h2 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  max-width: 820px;
+}
+.section-head h2 em { font-style: normal; color: var(--neon); }
+.section-head p { color: var(--fg-dim); max-width: 360px; line-height: 1.55; font-size: 15px; }
+
+/* ---------- Services ---------- */
+.services { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.service {
+  grid-column: span 6;
+  background: var(--bg);
+  padding: 40px;
+  position: relative;
+  min-height: 380px;
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 28px;
+  row-gap: 18px;
+  transition: background .3s;
+  cursor: pointer;
+  overflow: hidden;
+}
+.service:hover { background: var(--bg-2); }
+.service:hover .service-arrow { color: var(--neon); transform: translate(4px,-4px); }
+.service:hover .service-num { color: var(--neon); }
+.service:hover .service-viz { opacity: 0.95; transform: translateY(-4px); }
+.service-top {
+  grid-column: 1 / -1;
+  display: flex; justify-content: space-between; align-items: flex-start;
+}
+.service-num { font-family: var(--mono); font-size: 12px; color: var(--fg-mute); letter-spacing: 0.08em; transition: color .2s; }
+.service-arrow { font-family: var(--mono); font-size: 20px; color: var(--fg-mute); transition: all .2s; }
+.service-body { grid-column: 1; align-self: start; }
+.service h3 {
+  font-size: 26px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15;
+}
+.service p {
+  color: var(--fg);
+  font-size: 14px; line-height: 1.65;
+  margin-top: 12px;
+  opacity: 0.82;
+}
+.service-tags { display: flex; gap: 8px; flex-wrap: wrap; grid-column: 1 / -1; align-self: end; }
+.service-tag {
+  font-family: var(--mono); font-size: 10px; padding: 5px 9px;
+  border: 1px solid var(--line-2); color: var(--fg-dim);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.service-viz {
+  grid-column: 2; grid-row: 2;
+  align-self: center; justify-self: end;
+  width: 140px; height: 140px; opacity: 0.7;
+  pointer-events: none;
+  transition: opacity .4s ease, transform .4s ease;
+  position: relative;
+}
+
+/* ---------- Process ---------- */
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.step { border-top: 1px solid var(--line-2); padding-top: 24px; position: relative; }
+.step-num {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--neon); letter-spacing: 0.1em;
+}
+.step h4 { font-size: 20px; font-weight: 500; margin-top: 12px; letter-spacing: -0.01em; }
+.step p { color: var(--fg-dim); font-size: 13px; line-height: 1.6; margin-top: 10px; }
+.step::before {
+  content: ''; position: absolute; top: -1px; left: 0;
+  width: 40px; height: 1px; background: var(--neon);
+}
+
+/* ---------- Metrics ---------- */
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); }
+.metric { padding: 40px; border-right: 1px solid var(--line); }
+.metric:last-child { border-right: 0; }
+.metric-val {
+  font-size: clamp(44px, 5vw, 64px); font-weight: 500; letter-spacing: -0.02em;
+  color: var(--neon); line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.metric-label { color: var(--fg-dim); font-size: 13px; margin-top: 14px; line-height: 1.5; }
+
+/* ---------- Testimonials ---------- */
+.testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.testimonial { background: var(--bg); padding: 32px; display: flex; flex-direction: column; gap: 24px; min-height: 280px; }
+.testimonial-quote { font-size: 17px; line-height: 1.5; letter-spacing: -0.005em; }
+.testimonial-quote::before { content: '"'; color: var(--neon); margin-right: 4px; }
+.testimonial-foot { margin-top: auto; display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 36px; height: 36px; border: 1px solid var(--line-2);
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: 12px; color: var(--fg-dim);
+}
+.testimonial-name { font-size: 13px; }
+.testimonial-role { font-family: var(--mono); font-size: 11px; color: var(--fg-mute); letter-spacing: 0.04em; }
+
+/* ---------- Integrations ---------- */
+.integrations {
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line);
+}
+.integration {
+  background: var(--bg); padding: 28px; min-height: 110px;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: 13px; color: var(--fg-dim);
+  transition: all .2s;
+}
+.integration:hover { color: var(--neon); background: var(--bg-2); }
+
+/* ---------- Pricing ---------- */
+.pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.plan {
+  border: 1px solid var(--line); padding: 36px;
+  display: flex; flex-direction: column; gap: 24px;
+  background: var(--bg);
+}
+.plan.featured { border-color: var(--neon); box-shadow: 0 0 0 1px var(--neon), 0 0 40px var(--neon-glow); position: relative; }
+.plan-badge {
+  position: absolute; top: -10px; left: 36px;
+  background: var(--neon); color: #000;
+  padding: 3px 10px; font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.plan-name { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--fg-dim); text-transform: uppercase; }
+.plan-price { font-size: 48px; font-weight: 500; letter-spacing: -0.02em; }
+.plan-price span { font-size: 14px; color: var(--fg-dim); font-weight: 400; letter-spacing: 0; }
+.plan-feats { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--fg-dim); }
+.plan-feats li { list-style: none; display: flex; gap: 10px; line-height: 1.4; }
+.plan-feats li::before { content: '+'; color: var(--neon); font-family: var(--mono); }
+.plan-desc { color: var(--fg-dim); font-size: 13px; line-height: 1.55; }
+
+/* ---------- FAQ ---------- */
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q {
+  width: 100%; text-align: left;
+  padding: 24px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 17px; letter-spacing: -0.005em;
+  color: var(--fg);
+}
+.faq-q:hover { color: var(--neon); }
+.faq-icon { font-family: var(--mono); color: var(--neon); }
+.faq-a {
+  max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s ease;
+  color: var(--fg-dim); font-size: 15px; line-height: 1.6; max-width: 720px;
+}
+.faq-item.open .faq-a { max-height: 400px; padding-bottom: 24px; }
+
+/* ---------- CTA ---------- */
+.cta-block {
+  border: 1px solid var(--line-2);
+  padding: 72px 48px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-block::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, var(--neon-glow) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-block h2 {
+  font-size: clamp(40px, 6vw, 80px); font-weight: 500; letter-spacing: -0.03em;
+  line-height: 1.02;
+  position: relative;
+}
+.cta-block p { color: var(--fg-dim); margin-top: 20px; position: relative; font-size: 16px; }
+.cta-block .btn-row { margin-top: 36px; display: inline-flex; gap: 12px; position: relative; }
+
+/* ---------- Footer ---------- */
+.footer { border-top: 1px solid var(--line); padding: 48px 0 40px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+.footer-col h5 { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-mute); margin-bottom: 16px; }
+.footer-col ul { display: flex; flex-direction: column; gap: 10px; list-style: none; font-size: 14px; color: var(--fg-dim); }
+.footer-col a:hover { color: var(--neon); }
+.footer-bottom { display: flex; justify-content: space-between; padding-top: 24px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--fg-mute); }
+.founders { color: var(--fg-dim); margin-top: 8px; font-size: 14px; line-height: 1.5; max-width: 360px; }
+
+/* ---------- Hero bits ---------- */
+.hero { padding: 80px 0 120px; position: relative; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; min-height: 620px; }
+.hero h1 {
+  font-size: clamp(52px, 7vw, 104px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  margin-top: 28px;
+}
+.hero h1 .accent { color: var(--neon); }
+.hero p.lead {
+  font-size: 18px; color: var(--fg-dim); line-height: 1.55;
+  margin-top: 28px; max-width: 520px;
+}
+.hero-cta { display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
+.hero-meta { display: flex; gap: 32px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.hero-meta-item { font-family: var(--mono); font-size: 12px; color: var(--fg-dim); }
+.hero-meta-item strong { color: var(--fg); display: block; font-size: 22px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 4px; }
+
+.hero-visual {
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line-2);
+  position: relative;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.hero-visual-chrome {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 34px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; padding: 0 14px;
+  font-family: var(--mono); font-size: 11px;
+  color: var(--fg-mute);
+  justify-content: space-between;
+  z-index: 5;
+  background: var(--bg);
+}
+.hero-visual-chrome .dots { display: flex; gap: 5px; }
+.hero-visual-chrome .dots span { width: 7px; height: 7px; border: 1px solid var(--line-2); border-radius: 50%; }
+.hero-visual-body { position: absolute; top: 34px; left: 0; right: 0; bottom: 0; }
+
+/* corner marks */
+.corner { position: absolute; width: 14px; height: 14px; border: 1px solid var(--neon); z-index: 6; }
+.corner.tl { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.corner.tr { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
+.corner.bl { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
+.corner.br { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+/* version switcher top of page */
+.version-switch {
+  position: sticky; top: 68px; z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.version-switch-inner { display: flex; align-items: center; gap: 16px; }
+.version-switch-label { font-family: var(--mono); font-size: 11px; color: var(--fg-mute); letter-spacing: 0.1em; }
+.version-tabs { display: flex; gap: 0; border: 1px solid var(--line-2); }
+.version-tab {
+  padding: 8px 14px; font-family: var(--mono); font-size: 11px;
+  color: var(--fg-dim); border-right: 1px solid var(--line-2);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.version-tab:last-child { border-right: 0; }
+.version-tab.active { background: var(--neon); color: #000; }
+
+/* ---------- Scroll reveal + motion ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+@keyframes scan-rotate { to { transform: rotate(360deg); } }
+@keyframes scan-pulse { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes content-slide { 0% { transform: translateX(-6px); opacity: .4; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes web-fill { 0% { transform: scaleX(0); } 60% { transform: scaleX(1); } 100% { transform: scaleX(1); } }
+@keyframes leads-tick { 0% { opacity: .25; } 50% { opacity: 1; } 100% { opacity: .25; } }
+@keyframes dot-orbit { to { transform: rotate(360deg); } }
+
+.service-viz .anim-rot { transform-origin: 50px 50px; animation: scan-rotate 18s linear infinite; }
+.service-viz .anim-rot-rev { transform-origin: 50px 50px; animation: scan-rotate 28s linear infinite reverse; }
+.service-viz .anim-pulse { animation: scan-pulse 2.4s ease-in-out infinite; }
+.service-viz .anim-pulse.d1 { animation-delay: .4s; }
+.service-viz .anim-pulse.d2 { animation-delay: .8s; }
+.service-viz .anim-slide { animation: content-slide 2.2s ease-in-out infinite alternate; transform-origin: left; }
+.service-viz .anim-slide.d1 { animation-delay: .2s; }
+.service-viz .anim-slide.d2 { animation-delay: .4s; }
+.service-viz .anim-slide.d3 { animation-delay: .6s; }
+.service-viz .anim-fill { transform-origin: left; animation: web-fill 3s ease-in-out infinite; }
+.service-viz .anim-tick { animation: leads-tick 1.6s ease-in-out infinite; }
+.service-viz .anim-tick.d1 { animation-delay: .15s; }
+.service-viz .anim-tick.d2 { animation-delay: .30s; }
+.service-viz .anim-tick.d3 { animation-delay: .45s; }
+.service-viz .anim-tick.d4 { animation-delay: .60s; }
+.service-viz .anim-tick.d5 { animation-delay: .75s; }
+.service-viz .anim-tick.d6 { animation-delay: .90s; }
+
+@keyframes count-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.metric.in .metric-val { animation: count-in .8s ease-out both; }
+
+.lift { transition: transform .3s ease, border-color .3s ease; }
+.lift:hover { transform: translateY(-4px); }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { overflow: hidden; position: relative; border: 1px solid var(--line); }
+.marquee-track { display: flex; gap: 0; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item {
+  padding: 28px 36px; min-width: 200px;
+  border-right: 1px solid var(--line);
+  font-family: var(--mono); font-size: 14px; color: var(--fg-dim);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+.marquee-item:hover { color: var(--neon); }
+.marquee::before, .marquee::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none;
+}
+.marquee::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.marquee::after  { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@media (max-width: 720px) {
+  .service { grid-template-columns: 1fr; }
+  .service-viz { display: none; }
+}
+
+.noise::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .services .service { grid-column: span 12; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .metric { border-right: 0; border-bottom: 1px solid var(--line); }
+  .testimonials { grid-template-columns: 1fr; }
+  .integrations { grid-template-columns: repeat(3, 1fr); }
+  .pricing { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- ==================== HERO VISUALS ==================== -->
+  <script type="text/babel">
+const { useEffect: useEffect_hv, useRef: useRef_hv, useState: useState_hv } = React;
+
+function NeuralHero() {
+  const canvasRef = useRef_hv(null);
+  useEffect_hv(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let raf;
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      canvas.width = r.width * devicePixelRatio;
+      canvas.height = r.height * devicePixelRatio;
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    const layers = [4, 6, 6, 3];
+    const nodes = [];
+    const w = () => canvas.width / devicePixelRatio;
+    const h = () => canvas.height / devicePixelRatio;
+    const layout = () => {
+      nodes.length = 0;
+      const pad = 60;
+      layers.forEach((count, li) => {
+        const x = pad + (li / (layers.length - 1)) * (w() - pad * 2);
+        for (let i = 0; i < count; i++) {
+          const y = pad + ((i + 0.5) / count) * (h() - pad * 2);
+          nodes.push({ x, y, layer: li, idx: i, phase: Math.random() * Math.PI * 2 });
+        }
+      });
+    };
+    layout();
+    window.addEventListener('resize', layout);
+
+    let t = 0;
+    const draw = () => {
+      t += 0.012;
+      ctx.clearRect(0, 0, w(), h());
+
+      for (const a of nodes) {
+        for (const b of nodes) {
+          if (b.layer !== a.layer + 1) continue;
+          const pulse = (Math.sin(t * 2 + a.idx + b.idx) + 1) / 2;
+          const alpha = 0.04 + pulse * 0.14;
+          ctx.strokeStyle = `rgba(120, 240, 180, ${alpha})`;
+          ctx.lineWidth = 0.6;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+
+          const p = ((t * 0.8 + (a.idx + b.idx) * 0.3) % 1);
+          const px = a.x + (b.x - a.x) * p;
+          const py = a.y + (b.y - a.y) * p;
+          ctx.fillStyle = `rgba(150, 255, 200, ${0.8 * (1 - Math.abs(p - 0.5) * 2)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      for (const n of nodes) {
+        const glow = (Math.sin(t * 1.5 + n.phase) + 1) / 2;
+        ctx.fillStyle = `rgba(150, 255, 200, ${0.5 + glow * 0.5})`;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = `rgba(150, 255, 200, ${0.2 + glow * 0.3})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 8 + glow * 4, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', layout);
+    };
+  }, []);
+
+  return (
+    <div className="hero-visual">
+      <div className="corner tl"></div><div className="corner tr"></div>
+      <div className="corner bl"></div><div className="corner br"></div>
+      <div className="hero-visual-chrome">
+        <div className="dots"><span></span><span></span><span></span></div>
+        <span>neural.engine.v2 // inferencia en tiempo real</span>
+        <span style={{ color: 'var(--neon)' }}>● active</span>
+      </div>
+      <div className="hero-visual-body">
+        <canvas ref={canvasRef} style={{ width: '100%', height: '100%' }} />
+        <div style={{ position: 'absolute', left: 20, bottom: 20, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--fg-mute)', lineHeight: 1.5 }}>
+          <div>input_layer → hidden_1 → hidden_2 → output</div>
+          <div style={{ color: 'var(--neon)' }}>› procesando 2.4M señales/s</div>
+        </div>
+        <div style={{ position: 'absolute', right: 20, top: 20, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--fg-mute)', textAlign: 'right', lineHeight: 1.5 }}>
+          <div>accuracy: 97.3%</div>
+          <div>latency: 42ms</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function GrowthHero() {
+  const [tick, setTick] = useState_hv(0);
+  useEffect_hv(() => {
+    const id = setInterval(() => setTick(t => t + 1), 60);
+    return () => clearInterval(id);
+  }, []);
+
+  const N = 40;
+  const vals = Array.from({ length: N }, (_, i) => {
+    const base = Math.pow(i / N, 2) * 100;
+    const wobble = Math.sin((i + tick * 0.2) * 0.4) * 4 + Math.sin((i + tick * 0.05) * 0.9) * 2;
+    return Math.max(4, base + wobble + 10);
+  });
+  const max = 120;
+  const points = vals.map((v, i) => [
+    (i / (N - 1)) * 100,
+    100 - (v / max) * 100,
+  ]);
+  const path = points.map(([x, y], i) => (i === 0 ? `M${x} ${y}` : `L${x} ${y}`)).join(' ');
+  const areaPath = `${path} L100 100 L0 100 Z`;
+  const last = points[points.length - 1];
+  const current = Math.round(420 + Math.sin(tick * 0.04) * 6 + tick * 0.3) % 999 + 420;
+
+  return (
+    <div className="hero-visual">
+      <div className="corner tl"></div><div className="corner tr"></div>
+      <div className="corner bl"></div><div className="corner br"></div>
+      <div className="hero-visual-chrome">
+        <div className="dots"><span></span><span></span><span></span></div>
+        <span>dashboard.client.growth_q4</span>
+        <span style={{ color: 'var(--neon)' }}>▲ +312%</span>
+      </div>
+      <div className="hero-visual-body" style={{ padding: 24, display: 'flex', flexDirection: 'column' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 20 }}>
+          <div>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--fg-mute)', letterSpacing: '.1em', textTransform: 'uppercase' }}>Ingresos mensuales</div>
+            <div style={{ fontSize: 36, fontWeight: 500, letterSpacing: '-0.02em', marginTop: 8, fontVariantNumeric: 'tabular-nums' }}>
+              $<span style={{ color: 'var(--neon)' }}>{current.toLocaleString()}</span>K
+            </div>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--fg-dim)', marginTop: 4 }}>
+              ↑ +312% vs. trimestre anterior
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 4, alignItems: 'flex-start' }}>
+            {['1M', '3M', '6M', '12M'].map((l, i) => (
+              <span key={l} style={{
+                fontFamily: 'var(--mono)', fontSize: 10, padding: '4px 8px',
+                border: '1px solid var(--line-2)',
+                color: i === 2 ? '#000' : 'var(--fg-dim)',
+                background: i === 2 ? 'var(--neon)' : 'transparent',
+              }}>{l}</span>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ flex: 1, position: 'relative', minHeight: 0 }}>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ width: '100%', height: '100%' }}>
+            <defs>
+              <linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor="oklch(0.87 0.19 150)" stopOpacity="0.35" />
+                <stop offset="1" stopColor="oklch(0.87 0.19 150)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            {[20, 40, 60, 80].map(y => (
+              <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="rgba(255,255,255,0.05)" strokeWidth="0.2" />
+            ))}
+            <path d={areaPath} fill="url(#areaGrad)" />
+            <path d={path} fill="none" stroke="oklch(0.87 0.19 150)" strokeWidth="0.6" vectorEffect="non-scaling-stroke" />
+            <circle cx={last[0]} cy={last[1]} r="1.4" fill="oklch(0.87 0.19 150)" />
+            <circle cx={last[0]} cy={last[1]} r="3" fill="none" stroke="oklch(0.87 0.19 150)" strokeWidth="0.3" opacity="0.5" />
+          </svg>
+          <div style={{
+            position: 'absolute', left: `${last[0]}%`, top: `${last[1]}%`,
+            transform: 'translate(-110%, -110%)',
+            fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--neon)',
+            whiteSpace: 'nowrap', pointerEvents: 'none',
+          }}>
+            hoy
+          </div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 12, marginTop: 20, paddingTop: 20, borderTop: '1px solid var(--line)' }}>
+          {[
+            ['CTR', '4.8%', '↑ 0.9'],
+            ['CPL', '$12', '↓ 38%'],
+            ['ROAS', '6.4x', '↑ 2.1'],
+          ].map(([k, v, d]) => (
+            <div key={k}>
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--fg-mute)', letterSpacing: '.1em' }}>{k}</div>
+              <div style={{ fontSize: 18, fontWeight: 500, marginTop: 4 }}>{v}</div>
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--neon)', marginTop: 2 }}>{d}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VideoLoopHero() {
+  const [lines, setLines] = useState_hv([]);
+  const logsRef = useRef_hv(null);
+
+  useEffect_hv(() => {
+    const events = [
+      ['init', '[engine] booting D&C.ai inference cluster'],
+      ['ok', '[scan] analizando 14,280 conversaciones B2B'],
+      ['ok', '[segment] identificados 432 leads calientes'],
+      ['data', '[content] generando 18 variantes de copy'],
+      ['ok', '[ab_test] variante B gana con p<0.03'],
+      ['data', '[research] 7 competidores mapeados'],
+      ['ok', '[site] LCP mejorado 4.1s → 1.2s'],
+      ['warn', '[alert] pico de tráfico +220% detectado'],
+      ['ok', '[convert] 48 formularios enviados en 1h'],
+      ['data', '[insight] audiencia reacciona +41% a tono directo'],
+      ['ok', '[pipeline] $284K añadidos al funnel'],
+      ['ok', '[deploy] campaña v3.2 en producción'],
+    ];
+    let i = 0;
+    const id = setInterval(() => {
+      setLines(prev => {
+        const next = [...prev, { ...events[i % events.length], ts: new Date(Date.now()).toLocaleTimeString('es-MX', { hour12: false }), id: Math.random() }];
+        return next.slice(-11);
+      });
+      i++;
+    }, 900);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect_hv(() => {
+    if (logsRef.current) logsRef.current.scrollTop = logsRef.current.scrollHeight;
+  }, [lines]);
+
+  const typeColor = {
+    ok: 'var(--neon)',
+    data: '#8ab4ff',
+    warn: '#ffb454',
+    init: '#c084fc',
+  };
+
+  return (
+    <div className="hero-visual">
+      <div className="corner tl"></div><div className="corner tr"></div>
+      <div className="corner bl"></div><div className="corner br"></div>
+      <div className="hero-visual-chrome">
+        <div className="dots"><span></span><span></span><span></span></div>
+        <span>~/dc-ai/pipeline.live</span>
+        <span style={{ color: 'var(--neon)' }}>● streaming</span>
+      </div>
+      <div className="hero-visual-body" style={{ display: 'flex', flexDirection: 'column' }}>
+        <div style={{
+          position: 'absolute', inset: 0,
+          background:
+            'repeating-linear-gradient(0deg, transparent 0 3px, rgba(150,255,200,0.015) 3px 4px),' +
+            'radial-gradient(ellipse at 30% 20%, rgba(150,255,200,0.06), transparent 60%)',
+          pointerEvents: 'none',
+        }} />
+        <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--fg-mute)', letterSpacing: '.08em' }}>
+          <span>PIPELINE ▸ TIEMPO REAL</span>
+          <span>CLIENTES ACTIVOS · 24</span>
+        </div>
+        <div ref={logsRef} style={{ flex: 1, padding: '16px 20px', overflow: 'hidden', fontFamily: 'var(--mono)', fontSize: 11, lineHeight: 1.75 }}>
+          {lines.map((l, i) => (
+            <div key={l.id} style={{ display: 'flex', gap: 12, opacity: i < 3 ? 0.4 + i * 0.2 : 1, color: 'var(--fg-dim)' }}>
+              <span style={{ color: 'var(--fg-mute)', minWidth: 64 }}>{l.ts}</span>
+              <span style={{ color: typeColor[l[0]], minWidth: 52, textTransform: 'uppercase' }}>{l[0]}</span>
+              <span>{l[1]}</span>
+            </div>
+          ))}
+          <div style={{ color: 'var(--neon)', fontFamily: 'var(--mono)' }}>
+            ▸ <span style={{ animation: 'blink 1s step-end infinite' }}>_</span>
+          </div>
+        </div>
+        <div style={{ borderTop: '1px solid var(--line)', display: 'grid', gridTemplateColumns: 'repeat(3,1fr)' }}>
+          {[['CPU', '72%'], ['MEM', '4.2G'], ['OPS/S', '1,284']].map(([k, v]) => (
+            <div key={k} style={{ padding: '14px 20px', borderRight: '1px solid var(--line)', fontFamily: 'var(--mono)', fontSize: 10 }}>
+              <div style={{ color: 'var(--fg-mute)', letterSpacing: '.1em' }}>{k}</div>
+              <div style={{ color: 'var(--neon)', fontSize: 14, marginTop: 4 }}>{v}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <style>{`@keyframes blink { 50% { opacity: 0; } }`}</style>
+    </div>
+  );
+}
+
+Object.assign(window, { NeuralHero, GrowthHero, VideoLoopHero });
+  </script>
+
+  <!-- ==================== SECTIONS ==================== -->
+  <script type="text/babel">
+const { useState: useState_s, useEffect: useEffect_s, useRef: useRef_s } = React;
+
+function useReveal() {
+  const ref = useRef_s(null);
+  useEffect_s(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    const nodes = el.querySelectorAll('.reveal');
+    nodes.forEach(n => io.observe(n));
+    return () => io.disconnect();
+  }, []);
+  return ref;
+}
+
+function CountUp({ to, prefix = '', suffix = '', duration = 1400, decimals = 0 }) {
+  const ref = useRef_s(null);
+  const [val, setVal] = useState_s(0);
+  useEffect_s(() => {
+    const el = ref.current;
+    if (!el) return;
+    let raf;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const start = performance.now();
+          const step = (t) => {
+            const p = Math.min(1, (t - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            setVal(to * eased);
+            if (p < 1) raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    io.observe(el);
+    return () => { io.disconnect(); if (raf) cancelAnimationFrame(raf); };
+  }, [to, duration]);
+  return <span ref={ref}>{prefix}{val.toLocaleString('es-MX', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}{suffix}</span>;
+}
+
+function Nav() {
+  return (
+    <nav className="nav">
+      <div className="container nav-inner">
+        <a href="#" className="logo">
+          <span className="logo-mark">D&amp;C</span>
+          <span>D&amp;C · AI MARKETING</span>
+        </a>
+        <div className="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#proceso">Proceso</a>
+          <a href="#casos">Casos</a>
+          <a href="#precios">Precios</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <a href="#contacto" className="nav-cta">Agendar demo →</a>
+      </div>
+    </nav>
+  );
+}
+
+function ServiceViz({ kind }) {
+  const NEON = 'var(--neon)';
+  if (kind === 'scan') return (
+    <svg className="service-viz" viewBox="0 0 100 100" fill="none">
+      <g className="anim-rot">
+        <circle cx="50" cy="50" r="36" stroke={NEON} strokeWidth="0.4" strokeDasharray="2 3" />
+      </g>
+      <g className="anim-rot-rev">
+        <circle cx="50" cy="50" r="24" stroke={NEON} strokeWidth="0.4" strokeDasharray="1 2" />
+      </g>
+      <circle cx="50" cy="50" r="12" stroke={NEON} strokeWidth="0.5" />
+      <circle cx="50" cy="50" r="2" fill={NEON} />
+      <line x1="14" y1="50" x2="86" y2="50" stroke={NEON} strokeWidth="0.2" opacity="0.4" />
+      <line x1="50" y1="14" x2="50" y2="86" stroke={NEON} strokeWidth="0.2" opacity="0.4" />
+      <circle className="anim-pulse" cx="68" cy="38" r="1.6" fill={NEON} />
+      <circle className="anim-pulse d1" cx="42" cy="62" r="1.6" fill={NEON} />
+      <circle className="anim-pulse d2" cx="72" cy="60" r="1.6" fill={NEON} />
+    </svg>
+  );
+  if (kind === 'content') return (
+    <svg className="service-viz" viewBox="0 0 100 100" fill="none">
+      <rect className="anim-slide" x="10" y="20" width="50" height="2" fill={NEON} />
+      <rect className="anim-slide d1" x="10" y="28" width="70" height="1" fill="rgba(255,255,255,0.35)" />
+      <rect className="anim-slide d2" x="10" y="34" width="60" height="1" fill="rgba(255,255,255,0.35)" />
+      <rect className="anim-slide d3" x="10" y="40" width="75" height="1" fill="rgba(255,255,255,0.35)" />
+      <rect className="anim-slide d1" x="10" y="52" width="30" height="2" fill={NEON} />
+      <rect className="anim-slide d2" x="10" y="60" width="68" height="1" fill="rgba(255,255,255,0.35)" />
+      <rect className="anim-slide d3" x="10" y="66" width="55" height="1" fill="rgba(255,255,255,0.35)" />
+      <rect x="10" y="78" width="20" height="8" fill={NEON} opacity="0.85" />
+    </svg>
+  );
+  if (kind === 'web') return (
+    <svg className="service-viz" viewBox="0 0 100 100" fill="none">
+      <rect x="12" y="18" width="76" height="64" stroke={NEON} strokeWidth="0.5" />
+      <rect x="12" y="18" width="76" height="8" fill="rgba(255,255,255,0.08)" />
+      <circle cx="16" cy="22" r="1" fill={NEON} />
+      <rect x="18" y="34" width="28" height="18" fill={NEON} opacity="0.35" />
+      <rect x="50" y="34" width="34" height="3" fill="rgba(255,255,255,0.5)" />
+      <rect x="50" y="40" width="28" height="2" fill="rgba(255,255,255,0.3)" />
+      <rect className="anim-fill" x="50" y="46" width="20" height="6" fill={NEON} />
+      <rect x="18" y="58" width="66" height="1" fill="rgba(255,255,255,0.25)" />
+      <rect x="18" y="64" width="50" height="1" fill="rgba(255,255,255,0.25)" />
+      <rect x="18" y="70" width="58" height="1" fill="rgba(255,255,255,0.25)" />
+    </svg>
+  );
+  return (
+    <svg className="service-viz" viewBox="0 0 100 100" fill="none">
+      {Array.from({ length: 7 }).map((_, i) => (
+        <g key={i} transform={`translate(14 ${18 + i * 9})`} className={`anim-tick d${i}`}>
+          <rect width="72" height="6" stroke="rgba(255,255,255,0.22)" strokeWidth="0.3" />
+          <circle cx="4" cy="3" r="1.5" fill={i % 3 === 0 ? NEON : 'rgba(255,255,255,0.5)'} />
+          <rect x="10" y="2" width="24" height="2" fill="rgba(255,255,255,0.4)" />
+          <rect x="38" y="2" width="18" height="2" fill="rgba(255,255,255,0.3)" />
+          <rect x="60" y="2" width="10" height="2" fill={i % 3 === 0 ? NEON : 'rgba(255,255,255,0.3)'} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+function Services() {
+  const items = [
+    { num: '01', tag: 'INVESTIGACIÓN', title: 'Investigación de mercado con IA', desc: 'Analizamos competencia, audiencia y tendencias procesando millones de señales digitales. Te entregamos un mapa accionable del mercado mexicano en días, no meses.', tags: ['Mapeo competidor', 'ICP', 'Tendencias'], viz: 'scan' },
+    { num: '02', tag: 'CONTENIDO', title: 'Contenido estratégico de alta calidad', desc: 'Copy y creatividades generados con IA y curados por humanos. Cada pieza pensada para mover a tu audiencia por el funnel — no para llenar calendario.', tags: ['Copy', 'Visual', 'Estrategia'], viz: 'content' },
+    { num: '03', tag: 'WEB', title: 'Páginas web que convierten', desc: 'Sitios diseñados con un solo objetivo: que los clientes de tus clientes compren. Performance, UX y psicología aplicada en cada pixel.', tags: ['Landing', 'E-commerce', 'CRO'], viz: 'web' },
+    { num: '04', tag: 'LEADS B2B', title: 'Listas completas de leads B2B', desc: 'Bases de datos enriquecidas y verificadas de empresas que encajan con tu cliente ideal. Listas para prospectar desde el día uno, con contactos directos.', tags: ['Prospección', 'Enriquecimiento', 'Verificación'], viz: 'leads' },
+  ];
+  const ref = useReveal();
+  return (
+    <section id="servicios" className="section-pad" ref={ref}>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow reveal">Servicios · 04</span>
+            <h2 className="reveal" style={{ marginTop: 20, '--d': '80ms' }}>Cuatro capacidades que <em>multiplican</em> tu crecimiento.</h2>
+          </div>
+          <p className="reveal" style={{ '--d': '160ms' }}>Cada servicio es independiente, pero juntos forman un sistema de crecimiento que no deja etapas del funnel al azar.</p>
+        </div>
+        <div className="services">
+          {items.map((s, i) => (
+            <div key={s.num} className="service reveal" style={{ '--d': `${i * 90}ms` }}>
+              <div className="service-top">
+                <span className="service-num">{s.num} / {s.tag}</span>
+                <span className="service-arrow">↗</span>
+              </div>
+              <div className="service-body">
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+              <ServiceViz kind={s.viz} />
+              <div className="service-tags">
+                {s.tags.map(t => <span key={t} className="service-tag">{t}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Process() {
+  const steps = [
+    ['01', 'Diagnóstico', 'En 48 hrs mapeamos tu mercado, funnel y competencia con IA. Detectamos las fugas de crecimiento.'],
+    ['02', 'Estrategia', 'Definimos 2-3 palancas de crecimiento con mayor ROI esperado. Te mostramos números, no promesas.'],
+    ['03', 'Ejecución', 'Desplegamos contenido, web y prospección en paralelo. Ciclos de 2 semanas.'],
+    ['04', 'Escala', 'Lo que funciona lo amplificamos. Lo que no, se apaga. Reporte semanal transparente.'],
+  ];
+  const ref = useReveal();
+  return (
+    <section id="proceso" className="section-pad" style={{ borderTop: '1px solid var(--line)' }} ref={ref}>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow reveal">Proceso · método D&amp;C</span>
+            <h2 className="reveal" style={{ marginTop: 20, '--d': '80ms' }}>De contratar a <em>crecer</em> en 14 días.</h2>
+          </div>
+          <p className="reveal" style={{ '--d': '160ms' }}>Sin retenciones largas, sin briefs de 80 páginas. Arrancamos rápido y medimos desde el día uno.</p>
+        </div>
+        <div className="process-grid">
+          {steps.map(([n, t, d], i) => (
+            <div key={n} className="step reveal" style={{ '--d': `${i * 120}ms` }}>
+              <div className="step-num">PASO {n}</div>
+              <h4>{t}</h4>
+              <p>{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Metrics() {
+  const metrics = [
+    { val: <><span style={{color:'var(--neon)'}}>+</span><CountUp to={312} suffix="%" /></>, l: 'Crecimiento promedio de leads calificados en 90 días' },
+    { val: <><CountUp to={14} /> días</>, l: 'De contrato firmado a primera campaña corriendo' },
+    { val: <><CountUp to={6.4} decimals={1} />x</>, l: 'ROAS promedio en clientes activos de e-commerce' },
+    { val: <>$<CountUp to={2.4} decimals={1} />M</>, l: 'Pipeline B2B generado para clientes en 2025' },
+  ];
+  const ref = useReveal();
+  return (
+    <section id="casos" className="section-pad" style={{ borderTop: '1px solid var(--line)' }} ref={ref}>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow reveal">Resultados</span>
+            <h2 className="reveal" style={{ marginTop: 20, '--d': '80ms' }}>Números que hablan <em>por nosotros</em>.</h2>
+          </div>
+          <p className="reveal" style={{ '--d': '160ms' }}>Datos agregados de 38 pymes mexicanas activas en los últimos 12 meses.</p>
+        </div>
+        <div className="metrics">
+          {metrics.map((m, i) => (
+            <div key={i} className="metric reveal" style={{ '--d': `${i * 100}ms` }}>
+              <div className="metric-val">{m.val}</div>
+              <div className="metric-label">{m.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  const items = [
+    { q: 'Pasamos de cerrar 4 a 18 cuentas mensuales. La lista de leads B2B que entregaron fue 10× mejor que lo que teníamos.', name: 'Marina Cervantes', role: 'CEO · Logística NorteSur', init: 'MC' },
+    { q: 'La web nueva convierte 3.2× más que la anterior. En dos meses recuperamos la inversión del rediseño completo.', name: 'Javier Rentería', role: 'Director · Muebles JRM', init: 'JR' },
+    { q: 'Nunca habíamos publicado contenido tan consistente. Y lo mejor: cada post se conecta a una hipótesis de venta real.', name: 'Paulina Ochoa', role: 'Fundadora · Clínica Elevar', init: 'PO' },
+  ];
+  const ref = useReveal();
+  return (
+    <section className="section-pad" style={{ borderTop: '1px solid var(--line)' }} ref={ref}>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow reveal">Testimonios</span>
+            <h2 className="reveal" style={{ marginTop: 20, '--d': '80ms' }}>Pymes mexicanas que ya <em>crecen con IA</em>.</h2>
+          </div>
+        </div>
+        <div className="testimonials">
+          {items.map((t, i) => (
+            <div key={t.name} className="testimonial reveal" style={{ '--d': `${i * 120}ms` }}>
+              <div className="testimonial-quote">{t.q}</div>
+              <div className="testimonial-foot">
+                <div className="avatar mono">{t.init}</div>
+                <div>
+                  <div className="testimonial-name">{t.name}</div>
+                  <div className="testimonial-role">{t.role}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Integrations() {
+  const tools = ['HubSpot', 'Meta Ads', 'Google Ads', 'Salesforce', 'Shopify', 'Webflow', 'Notion', 'Slack', 'Zapier', 'Make', 'WhatsApp Business', 'Mailchimp'];
+  const doubled = [...tools, ...tools];
+  const ref = useReveal();
+  return (
+    <section className="section-pad" style={{ borderTop: '1px solid var(--line)', paddingTop: 80, paddingBottom: 80 }} ref={ref}>
+      <div className="container">
+        <div className="section-head" style={{ marginBottom: 40 }}>
+          <div>
+            <span className="eyebrow reveal">Integraciones</span>
+            <h2 className="reveal" style={{ marginTop: 20, fontSize: 'clamp(28px, 4vw, 44px)', '--d': '80ms' }}>Trabajamos con las <em>herramientas</em> que ya usas.</h2>
+          </div>
+        </div>
+        <div className="marquee reveal">
+          <div className="marquee-track">
+            {doubled.map((t, i) => <div key={i} className="marquee-item">{t}</div>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Pricing() {
+  const plans = [
+    { name: 'Arranque', price: '$24K', cycle: '/ mes MXN', desc: 'Para pymes que quieren validar una palanca de crecimiento específica.', feats: ['1 servicio a elección', 'Investigación inicial', 'Reporte quincenal', 'Soporte por Slack'] },
+    { name: 'Crecimiento', price: '$58K', cycle: '/ mes MXN', desc: 'Nuestro plan más contratado. El sistema de crecimiento completo.', feats: ['Los 4 servicios integrados', 'Dashboard en tiempo real', 'Reporte semanal', 'Equipo dedicado', 'Reuniones quincenales'], featured: true },
+    { name: 'Escala', price: 'A medida', cycle: '', desc: 'Para empresas con múltiples marcas o canales internacionales.', feats: ['Todo lo de Crecimiento', 'Múltiples marcas', 'Integraciones custom', 'Account lead senior'] },
+  ];
+  const ref = useReveal();
+  return (
+    <section id="precios" className="section-pad" style={{ borderTop: '1px solid var(--line)' }} ref={ref}>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow reveal">Precios</span>
+            <h2 className="reveal" style={{ marginTop: 20, '--d': '80ms' }}>Transparente. <em>Sin contratos de un año.</em></h2>
+          </div>
+          <p className="reveal" style={{ '--d': '160ms' }}>Todos los planes incluyen onboarding en 14 días y son cancelables mes a mes. Los precios no incluyen IVA.</p>
+        </div>
+        <div className="pricing">
+          {plans.map((p, i) => (
+            <div key={p.name} className={`plan reveal lift ${p.featured ? 'featured' : ''}`} style={{ '--d': `${i * 120}ms` }}>
+              {p.featured && <span className="plan-badge mono">MÁS CONTRATADO</span>}
+              <div>
+                <div className="plan-name">{p.name}</div>
+                <div className="plan-price" style={{ marginTop: 12 }}>
+                  {p.price}<span> {p.cycle}</span>
+                </div>
+                <p className="plan-desc" style={{ marginTop: 12 }}>{p.desc}</p>
+              </div>
+              <ul className="plan-feats">
+                {p.feats.map(f => <li key={f}>{f}</li>)}
+              </ul>
+              <button className={`btn ${p.featured ? 'btn-primary' : 'btn-ghost'}`} style={{ width: '100%', justifyContent: 'center' }}>
+                Agendar demo <span className="arrow">→</span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FAQ() {
+  const qa = [
+    ['¿En cuánto tiempo veo resultados?', 'Las primeras señales (tráfico, leads, engagement) en 2-4 semanas. Los resultados sólidos en revenue típicamente aparecen entre la semana 8 y la 12, dependiendo del ciclo de venta de tu negocio.'],
+    ['¿Necesito tener marketing interno?', 'No. Somos un equipo plug-and-play que opera tu marketing completo. Si tienes un equipo interno, nos integramos sin fricción y les damos superpoderes.'],
+    ['¿Qué pasa con mis datos y los de mis clientes?', 'Tus datos son tuyos. Firmamos NDA desde la primera reunión y todos nuestros flujos cumplen con la LFPDPPP mexicana y mejores prácticas GDPR.'],
+    ['¿Trabajan con cualquier industria?', 'Nos especializamos en pymes B2B y e-commerce en México. Si tu ticket promedio es menor a $500 MXN o vendes productos regulados (tabaco, apuestas), probablemente no somos el mejor fit.'],
+    ['¿Puedo contratar solo un servicio?', 'Sí, con el plan Arranque. Dicho esto, el mayor ROI lo ven los clientes que contratan el sistema completo — las 4 piezas se potencian entre sí.'],
+    ['¿Usan plantillas o todo es a la medida?', 'Todo el output (copy, diseño, estrategia) es a la medida de tu marca. La IA nos ayuda a iterar más rápido, pero cada entrega pasa por un humano senior antes de llegar a ti.'],
+  ];
+  const [open, setOpen] = useState_s(0);
+  const ref = useReveal();
+  return (
+    <section id="faq" className="section-pad" style={{ borderTop: '1px solid var(--line)' }} ref={ref}>
+      <div className="container">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow reveal">FAQ</span>
+            <h2 className="reveal" style={{ marginTop: 20, '--d': '80ms' }}>Preguntas que todos hacen <em>antes</em> de contratarnos.</h2>
+          </div>
+        </div>
+        <div className="faq-list">
+          {qa.map(([q, a], i) => (
+            <div key={i} className={`faq-item ${open === i ? 'open' : ''}`}>
+              <button className="faq-q" onClick={() => setOpen(open === i ? -1 : i)}>
+                <span>{q}</span>
+                <span className="faq-icon">{open === i ? '−' : '+'}</span>
+              </button>
+              <div className="faq-a">{a}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CTA() {
+  const ref = useReveal();
+  return (
+    <section id="contacto" className="section-pad" style={{ borderTop: '1px solid var(--line)' }} ref={ref}>
+      <div className="container">
+        <div className="cta-block reveal">
+          <span className="eyebrow" style={{ position: 'relative' }}>Siguiente paso</span>
+          <h2 style={{ marginTop: 20 }}>
+            Hagamos crecer<br/>
+            <span style={{ color: 'var(--neon)' }}>tu empresa →</span>
+          </h2>
+          <p>30 minutos. Sin compromiso. Salimos con un diagnóstico accionable.</p>
+          <div className="btn-row">
+            <button className="btn btn-primary">Agendar demo <span className="arrow">→</span></button>
+            <button className="btn btn-ghost">Escríbenos por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-col">
+            <a href="#" className="logo">
+              <span className="logo-mark">D&amp;C</span>
+              <span>D&amp;C · AI MARKETING</span>
+            </a>
+            <p className="founders">
+              Fundado por <strong style={{ color: 'var(--fg)' }}>Carlos Delgado</strong> y <strong style={{ color: 'var(--fg)' }}>Dorian Sandoval</strong>.<br/>
+              Operamos desde México para el mundo.
+            </p>
+          </div>
+          <div className="footer-col">
+            <h5>Servicios</h5>
+            <ul>
+              <li><a href="#servicios">Investigación IA</a></li>
+              <li><a href="#servicios">Contenido</a></li>
+              <li><a href="#servicios">Web</a></li>
+              <li><a href="#servicios">Leads B2B</a></li>
+            </ul>
+          </div>
+          <div className="footer-col">
+            <h5>Empresa</h5>
+            <ul>
+              <li><a href="#proceso">Proceso</a></li>
+              <li><a href="#casos">Casos</a></li>
+              <li><a href="#precios">Precios</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div className="footer-col">
+            <h5>Contacto</h5>
+            <ul>
+              <li><a href="mailto:hola@dcai.mx">hola@dcai.mx</a></li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">WhatsApp</a></li>
+              <li><a href="#">Ciudad de México</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© 2026 D&amp;C AI MARKETING · Todos los derechos reservados</span>
+          <span>v1.0 · hecho con IA + humanos</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+Object.assign(window, { Nav, Services, Process, Metrics, Testimonials, Integrations, Pricing, FAQ, CTA, Footer });
+  </script>
+
+  <!-- ==================== APP ==================== -->
+  <script type="text/babel">
+const { useState: useState_a } = React;
+
+function VersionSwitch({ version, onChange }) {
+  const versions = [
+    ['neural', 'V1 · NEURAL'],
+    ['growth', 'V2 · GROWTH'],
+    ['video', 'V3 · VIDEO LOOP'],
+  ];
+  return (
+    <div className="version-switch">
+      <div className="container version-switch-inner">
+        <span className="version-switch-label">HERO VERSION →</span>
+        <div className="version-tabs">
+          {versions.map(([id, label]) => (
+            <button
+              key={id}
+              className={`version-tab ${version === id ? 'active' : ''}`}
+              onClick={() => onChange(id)}
+            >{label}</button>
+          ))}
+        </div>
+        <span className="version-switch-label" style={{ marginLeft: 'auto' }}>
+          Cambia entre las 3 direcciones del hero →
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function Hero({ version }) {
+  const headline = {
+    neural: (<>Tu empresa,<br/><span className="accent">multiplicada</span><br/>por IA.</>),
+    growth: (<>Crecimiento<br/><span className="accent">compuesto</span>,<br/>no promesas.</>),
+    video:  (<>Marketing<br/>que corre<br/><span className="accent">24/7.</span></>),
+  }[version];
+
+  const lead = {
+    neural: 'D&C AI Marketing es el sistema de crecimiento con inteligencia artificial diseñado para pymes mexicanas que quieren escalar sin multiplicar su equipo.',
+    growth: 'Convertimos datos en decisiones y decisiones en ingresos. Cuatro servicios que se potencian entre sí para mover las métricas que importan.',
+    video:  'Investigación, contenido, web y leads trabajando en paralelo — día y noche, en piloto automático, con calidad humana senior.',
+  }[version];
+
+  const Visual = { neural: NeuralHero, growth: GrowthHero, video: VideoLoopHero }[version];
+
+  return (
+    <section className="hero">
+      <div className="container">
+        <div className="hero-grid">
+          <div>
+            <span className="eyebrow">D&amp;C · AI MARKETING // MX</span>
+            <h1>{headline}</h1>
+            <p className="lead">{lead}</p>
+            <div className="hero-cta">
+              <button className="btn btn-primary">
+                Agendar demo <span className="arrow">→</span>
+              </button>
+              <a href="#servicios" className="btn btn-ghost">
+                Ver servicios
+              </a>
+            </div>
+            <div className="hero-meta">
+              <div className="hero-meta-item">
+                <strong>+38</strong>
+                pymes activas
+              </div>
+              <div className="hero-meta-item">
+                <strong>14 días</strong>
+                a primer campaña
+              </div>
+              <div className="hero-meta-item">
+                <strong>6.4x</strong>
+                ROAS promedio
+              </div>
+            </div>
+          </div>
+          <div>
+            <Visual />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  const [version, setVersion] = useState_a('neural');
+  return (
+    <>
+      <Nav />
+      <VersionSwitch version={version} onChange={setVersion} />
+      <Hero version={version} />
+      <Services />
+      <Process />
+      <Metrics />
+      <Testimonials />
+      <Integrations />
+      <Pricing />
+      <FAQ />
+      <CTA />
+      <Footer />
+    </>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+  </script>
+</body>
+</html>
